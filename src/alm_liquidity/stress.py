@@ -1,7 +1,8 @@
 """Stress scenarios, survival horizon and contingency funding plan (CFP) actions.
 
-Scenario shocks and CFP sizes are ILLUSTRATIVE assumptions
-(data/processed/stress_assumptions_illustrative.yaml). The regulatory mechanics (run-off rates,
+Scenario shocks and CFP sizes are derived from sourced data where a source exists
+(stress_calibration.py -> data/processed/stress_calibration.yaml); the rest are labelled design
+assumptions. The regulatory mechanics (run-off rates,
 inflow cap, ASF factors) come from params.py.
 
 Survival horizon: the net cash outflow of the scenario over 30 days is spread over days with a
@@ -104,15 +105,23 @@ def apply_scenario(
     asf = base.asf
     details = {}
 
-    # (1) Top-20 corporate depositor withdrawal: pool = operational + non-operational deposits.
+    # (1) Concentrated large-depositor withdrawal: pool = operational + non-operational deposits.
     pool_cats = ("corp_operational", "corp_non_operational")
     pool_unw = sum(rows[c].unweighted_idr_bn for c in pool_cats)
     pool_w = sum(rows[c].weighted_idr_bn for c in pool_cats)
-    withdrawn = pool_unw * spec.top20_share_of_corp_deposits_dec * spec.top20_withdrawal_dec
-    already = pool_w * spec.top20_share_of_corp_deposits_dec * spec.top20_withdrawal_dec
+    withdrawn = (
+        pool_unw
+        * spec.large_depositor_share_of_corp_deposits_dec
+        * spec.large_depositor_withdrawal_dec
+    )
+    already = (
+        pool_w
+        * spec.large_depositor_share_of_corp_deposits_dec
+        * spec.large_depositor_withdrawal_dec
+    )
     outflows += withdrawn - already
     asf -= withdrawn * params.ASF_FACTORS["corp_operational"]["lt_6m"]  # 50% for the pool
-    details["top20_withdrawn_idr_bn"] = withdrawn
+    details["large_depositor_withdrawn_idr_bn"] = withdrawn
 
     # (2) Higher retail run-off.
     extra_retail = 0.0

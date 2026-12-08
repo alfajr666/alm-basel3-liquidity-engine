@@ -126,8 +126,8 @@ class StressScenarioSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: str
-    top20_share_of_corp_deposits_dec: float = Field(ge=0, le=1)
-    top20_withdrawal_dec: float = Field(ge=0, le=1)
+    large_depositor_share_of_corp_deposits_dec: float = Field(ge=0, le=1)
+    large_depositor_withdrawal_dec: float = Field(ge=0, le=1)
     sbn_mtm_haircut_dec: float = Field(ge=0, lt=1)
     retail_runoff_multiplier: float = Field(ge=1)
     facility_runoff_multiplier: float = Field(ge=1)
@@ -152,3 +152,4 @@ class StressAssumptions(BaseModel):
     survival_cap_days: int = Field(gt=0)
     scenarios: List[StressScenarioSpec]
     cfp: CfpSpec
+    provenance: Optional[dict] = None

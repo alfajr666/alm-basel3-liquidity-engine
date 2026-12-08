@@ -72,14 +72,25 @@ BCBS LCR20.5: during periods of stress it is entirely appropriate for banks to u
 
 ## 5. Stress and survival horizon
 
-Scenario mechanics (shock sizes are illustrative, `data/processed/stress_assumptions_illustrative.yaml`):
+Scenario mechanics (shock sizes derived from sourced data in `stress_calibration.py`, see section 5a; values in `data/processed/stress_calibration.yaml`):
 
-* Top-20 withdrawal: withdrawn amount $W = s \cdot w \cdot (\text{operational} + \text{non-operational balances})$. Outflow rises by $W$ less the weighted outflow already assumed on that share; ASF falls by $0.5\,W$.
+* Concentrated (government and SOE) withdrawal: withdrawn amount $W = s \cdot w \cdot (\text{operational} + \text{non-operational balances})$. Outflow rises by $W$ less the weighted outflow already assumed on that share; ASF falls by $0.5\,W$.
 * Higher retail run-off: stable and less stable retail rates are multiplied by $m$ (capped at 100%); ASF falls by the extra run-off times 95% / 90%.
 * Facility drawdown: the implied facility rate is multiplied by $m_f$ (capped at 100%).
 * SBN haircut widening: HQLA falls by $h \times$ (SBN share of HQLA, 44.13%, from the consolidated report) $\times$ HQLA.
 
 Survival horizon. With 30-day net outflow $N$ and daily decay $\rho$, the share of day $d$ is $p_d = \rho^{d-1} / \sum_{k=1}^{30} \rho^{k-1}$; cumulative outflow $C_d = N \sum_{k \le d} p_k$ for $d \le 30$ and $C_d = N + (d - 30)\,N/30$ beyond. Survival is the first day (interpolated linearly inside the day) with $C_d >$ HQLA, capped at 365.
+
+## 5a. Calibration of shock sizes
+
+| parameter | value | derivation | source |
+|---|---|---|---|
+| concentrated share $s$ | 42.8% of the bank-only corporate deposit pool | related-party deposits (government, SOE; IDR 386,496 bn, 21.4% of customer deposits, consolidated) / operational + non-operational pool (IDR 904,040 bn) | Mandiri 30 Sep 2026 consolidated statements, balance sheet "Pihak berelasi" lines |
+| withdrawal $w$ | 35% | share of deposits withdrawn from BCA in the May 1998 run | BCA president director (Liputan6) |
+| SBN price loss $h$ | 5.9% | 145 bp x balance-weighted modified duration 4.09 of rupiah government bonds by remaining maturity; duration of a par bond at each bucket's representative tenor (0.5, 3, 7.5, 15 years) on the 30 Nov 2026 IGSYC | ADB Asia Bond Monitor Sep 2013; Mandiri statements Note 8a |
+| repo collateral $K$ | IDR 55,977 bn | 4% of rupiah customer deposits (IDR 1,399,413 bn, consolidated) | PADG 23/2025 Pasal 48(3) |
+| repo haircut $h_{repo}$ | 5.8% | BI SUN haircuts (2% / 5% / 7.5%) weighted by Mandiri's maturity profile | PADG 22/2025, elucidation of Pasal 17(2) |
+| daily profile $\rho$, retail multiplier $m$ = 2, facility multiplier $m_f$ = 1.5, renewal cut $q$ = 20%, TD Valas $D$ = IDR 30,000 bn | | design assumptions, no public source | `DESIGN_ASSUMPTIONS` in `stress_calibration.py` |
 
 ## 6. Contingency funding plan actions
 

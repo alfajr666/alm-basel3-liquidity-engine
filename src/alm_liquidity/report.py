@@ -14,14 +14,14 @@ from .schemas import BankDataset, StressAssumptions
 AS_OF = "2026-11-30"
 DATA_GAPS = [
     "BRI (BBRI) Q3 2026 LCR/NSFR template not retrievable; calibration uses Bank Mandiri only.",
-    "Bank Mandiri top-20 depositor concentration not disclosed; stress share is an illustrative"
-    " assumption.",
+    "Bank Mandiri top-20 depositor concentration not disclosed; the concentrated-withdrawal"
+    " scenario uses disclosed related-party (government/SOE) deposits instead.",
     "Disclosed HQLA is not split by Level 1/2A/2B; engine treats it as Level 1 (see DECISIONS).",
-    "Bank Indonesia repo haircut not retrieved; CFP repo haircut is an illustrative assumption.",
     "Final Lampiran I of POJK 42/2015 (cap formula) and POJK 50/2017 (factor tables) not"
     " extractable; BCBS text and OJK draft annex used, factors verified against Mandiri's"
     " weighted columns.",
-    "Stress scenario shocks, daily outflow profile and CFP sizes are illustrative assumptions.",
+    "Daily outflow profile, retail/facility run-off multipliers, loan-renewal cut and TD Valas"
+    " size have no public source and remain labelled design assumptions.",
 ]
 
 
@@ -29,7 +29,7 @@ def load_inputs(root: Path) -> tuple:
     root = Path(root)
     ds = data_mod.load_dataset(root / "data/processed/mandiri_2026q3_bank_only.json")
     assumptions = StressAssumptions.model_validate(
-        yaml.safe_load((root / "data/processed/stress_assumptions_illustrative.yaml").read_text())
+        yaml.safe_load((root / "data/processed/stress_calibration.yaml").read_text())
     )
     return ds, assumptions
 
@@ -146,9 +146,9 @@ def build_summary(ds: BankDataset, assumptions: StressAssumptions) -> dict:
                 "deposits_total": ds.balance_sheet.deposits_total_idr_bn,
             },
         },
-        "assumptions_illustrative": {
+        "stress_calibration": {
             "banner": assumptions.banner,
-            "file": "data/processed/stress_assumptions_illustrative.yaml",
+            "file": "data/processed/stress_calibration.yaml",
             "scenarios": [s.model_dump() for s in assumptions.scenarios],
             "cfp": assumptions.cfp.model_dump(),
         },

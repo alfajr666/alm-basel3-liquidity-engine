@@ -60,9 +60,9 @@ def test_extra_fields_forbidden(root):
 
 def test_stress_assumptions_validate_and_are_labelled(assumptions, root):
     assert len(assumptions.scenarios) == 4
-    assert "Illustrative" in assumptions.banner
-    assert "illustrative" in "stress_assumptions_illustrative.yaml"
-    assert (root / "data/processed/stress_assumptions_illustrative.yaml").exists()
+    assert "design assumptions" in assumptions.banner
+    assert (root / "data/processed/stress_calibration.yaml").exists()
+    assert not list((root / "data/processed").glob("*illustrative*"))
 
 
 def test_invalid_stress_assumption_rejected(assumptions):

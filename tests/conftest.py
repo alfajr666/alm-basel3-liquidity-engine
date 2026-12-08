@@ -24,7 +24,7 @@ def dataset(root):
 
 @pytest.fixture(scope="session")
 def assumptions(root):
-    raw = yaml.safe_load((root / "data/processed/stress_assumptions_illustrative.yaml").read_text())
+    raw = yaml.safe_load((root / "data/processed/stress_calibration.yaml").read_text())
     return StressAssumptions.model_validate(raw)
 
 

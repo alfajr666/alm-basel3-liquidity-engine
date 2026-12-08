@@ -34,10 +34,21 @@ Retrieval date for all rows: **2026-12-08**. Data cutoff: 2026-11-30 (the latest
 | item | status |
 |---|---|
 | BRI (BBRI) Q3 2026 LCR / NSFR template | not retrievable (bri.co.id fetch failed; no article quotes the ratio). BRI Q3 2026 LDR 87.8% and DPK Rp1,651 trillion are in the press (secondary, https://katadata.co.id/finansial/korporasi/6afbbfa8e2700/bri-jaga-keseimbangan-kredit-dan-sumber-pendanaan-ldr-capai-level-87-8) but are not used by the engine. |
-| Mandiri top-20 depositor concentration | not disclosed in the Q3 2026 documents read |
-| Bank Indonesia repo haircut schedule | not retrieved |
+| Mandiri top-20 depositor concentration | not disclosed in the Q3 2026 documents read; related-party deposits used instead |
 | Final Lampiran I of POJK 42/2015 (cap formula) and POJK 50/2017 (factor tables) | not extractable |
 
-## Illustrative / assumed inputs (not real-world figures)
+## Stress calibration sources (`raw/stress_calibration_sources.json`, `raw/mandiri_deposits_govbonds_2026q3_consolidated_idr_mn.json`)
 
-`data/processed/stress_assumptions_illustrative.yaml` holds scenario shock sizes, the daily outflow profile and the contingency funding plan (CFP) action sizes. They are modelling assumptions chosen for transparency, not facts about any bank or regulator, and are bannered as such in the notebook and both posts.
+| dataset | value(s) | as-of date | source URL | retrieval date | location in source | primary/secondary |
+|---|---|---|---|---|---|---|
+| Mandiri customer deposits, FX deposits, related-party deposits, consolidated | total IDR 1,804,610,083 mn; FX 405,196,904 mn; related party 386,495,552 mn | 2026-09-30 | https://www.bankmandiri.co.id/documents/38265486/0/Report+Bank+mandiri+consol+interim+30+September+2026+FINAL+++DS.pdf/9aebd8d9-ee6f-d0f7-58f6-6860f05d3991?t=1792770081500 | 2026-12-08 | balance sheet (p.4, "Pihak berelasi" lines); Notes 21-23 | primary |
+| Mandiri rupiah government bonds by remaining maturity | FVTPL 16,233,701; FVOCI 90,426,698; amortised cost 96,456,689 mn (unit-link excluded) | 2026-09-30 | same PDF | 2026-12-08 | Note 8a | primary |
+| BI haircuts for monetary operations | SBI/SRBI 0%; SUN 2% (<1Y), 5% (1-5Y), 7.5% (>5Y); SBSN 2% (<1Y), 6.5% (>=1Y) | 2025-10-20 | https://www.bi.go.id/id/publikasi/peraturan/Documents/PADG_222025.pdf | 2026-12-08 | PADG 22/2025, elucidation of Pasal 17(2) | primary |
+| PLM ratio and repo cap | PLM 4% of rupiah DPK; securities used in repo to BI at most 4% of rupiah DPK | 2025-10-20 (kept at BI board meeting 20-21 Oct 2026) | https://www.bi.go.id/id/publikasi/peraturan/Documents/PADG_232025.pdf | 2026-12-08 | Pasal 43(1), 48(3) | primary |
+| 2013 SBN sell-off | yields +145 to +250 bp across the curve, end-May to end-July 2013 | 2013 | https://asianbondsonline.adb.org/indonesia/market_summary/id_market_summary_201309.pdf | 2026-12-08 | market summary text | secondary (ADB) |
+| May 1998 run on BCA | "lebih dari 35 persen DPK kita ditarik mereka yang panik" | 1998 | https://www.liputan6.com/bisnis/read/4275461/dirut-bca-krisis-akibat-corona-mirip-sakit-stroke-pulihnya-lama | 2026-12-08 | interview with BCA president director | secondary (press interview) |
+| IGSYC for bucket durations | 1Y 6.796%, 3Y 7.294%, 5Y 7.618%, 7Y 7.725%, 10Y 7.754%, 15Y 7.756% | 2026-11-30 | https://www.bcasekuritas.co.id/api/pdf/fi-daily-notes-1-dec-2026.pdf | 2026-12-08 | IGSYC table | secondary (reprint of PHEI) |
+
+## Design assumptions (no public source)
+
+The daily outflow profile, retail and facility run-off multipliers, loan-renewal cut and TD Valas size are `DESIGN_ASSUMPTIONS` in `src/alm_liquidity/stress_calibration.py`, recorded in `data/processed/stress_calibration.yaml` and named as such in the notebook and both posts.

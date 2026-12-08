@@ -1,0 +1,14 @@
+{
+  "_note": "Bank Mandiri interim consolidated financial statements, position 30 Sep 2026 (BSI deconsolidated since 1 Feb 2026). Units: IDR million as printed. Read from the PDF text. Customer deposits: balance sheet and Notes 21-23; related-party deposits: balance sheet lines 'Pihak berelasi' (Note 56); rupiah government bonds by remaining maturity: Note 8a (unit-link policyholder investments excluded). See SOURCES.md rows M-FS1..M-FS3.",
+  "as_of": "2026-09-30",
+  "basis": "consolidated",
+  "units": "IDR million",
+  "customer_deposits": {"demand": 679138558, "savings": 594297501, "time": 531174024, "total": 1804610083},
+  "customer_deposits_fx": {"demand": 260880346, "savings": 65842498, "time": 78474060},
+  "related_party_deposits": {"demand": 171760693, "savings": 5491530, "time": 209243329},
+  "rupiah_government_bonds_by_remaining_maturity": {
+    "fvtpl": {"lt_1y": 8838505, "1y_5y": 4812563, "5y_10y": 521123, "gt_10y": 2061510, "total": 16233701},
+    "fvoci": {"lt_1y": 4160232, "1y_5y": 54937935, "5y_10y": 26562781, "gt_10y": 4765750, "total": 90426698},
+    "amortised_cost": {"lt_1y": 9156625, "1y_5y": 30844961, "5y_10y": 40611876, "gt_10y": 15843227, "total": 96456689}
+  }
+}

@@ -72,16 +72,16 @@ One row does not reproduce: other corporate funding. It mixes funding from non-f
 
 ## Stress scenarios and survival horizon
 
-The engine stresses the calibrated book in four scenarios. The shock sizes are illustrative assumptions kept in a file named `stress_assumptions_illustrative.yaml`; none is a disclosed figure. In particular Mandiri does not publish top-20 depositor concentration, so scenario B assumes the largest depositors hold 10% of corporate deposits and withdraw in full inside 30 days.
+The engine stresses the calibrated book in four scenarios. Shock sizes are derived from public data by `stress_calibration.py` and written to `data/processed/stress_calibration.yaml` with their provenance. Mandiri does not publish top-20 depositor concentration, but its September 2026 consolidated statements do disclose related-party deposits from government bodies and state-owned enterprises: IDR 386,496 bn, 21.4% of customer deposits, or 42.8% of the bank-only corporate deposit pool in the LCR template. Scenario B withdraws 35% of that block inside 30 days. The 35% is the share of deposits BCA lost in the run of May 1998, by its president director's account, the only Indonesian bank-level run with a published number.
 
 | scenario | LCR | NSFR | survival (days) |
 |---|---|---|---|
 | A. Regulatory baseline | 125.77% | 108.82% | 37.7 |
-| B. Top-20 corporate depositor withdrawal | 103.30% | 105.63% | 31.0 |
-| C. SBN haircut widening, higher retail run-off | 108.50% | 106.42% | 32.5 |
-| D. Combined | 91.03% | 103.23% | 14.4 |
+| B. Government and SOE deposits, 35% withdrawn | 94.88% | 104.05% | 17.5 |
+| C. 2013-size SBN sell-off, higher retail run-off | 108.05% | 106.42% | 32.4 |
+| D. Combined | 83.94% | 101.64% | 11.0 |
 
-Scenario C widens the haircut on government securities by 5%, applied to the 44.13% SBN share of HQLA, doubles retail run-off rates and raises facility drawdown by half. NSFR moves only through ASF in the model.
+Scenario C repeats the 2013 taper tantrum, when SBN yields rose 145 to 250 bp across the curve between end-May and end-July (Asian Development Bank). It takes the low end, 145 bp. Mandiri's statements split its rupiah government bonds by remaining maturity (IDR 22.2 tn under one year, 90.6 tn one to five, 67.7 tn five to ten, 22.7 tn beyond); the balance-weighted modified duration of a par bond at each bucket's representative tenor on the 30 November IGSYC is 4.09, so the price loss is 5.9%, applied to the 44.13% SBN share of HQLA. The scenario also doubles retail run-off rates and raises facility drawdown by half; those two multipliers have no public source and are labelled design assumptions. NSFR moves only through ASF in the model.
 
 Survival horizon is the number of days until cumulative net outflow exceeds the HQLA stock. The LCR only says whether the 30-day total is covered; the horizon depends on timing. The engine spreads the 30-day net outflow over days with a geometric profile, $p_d \propto \rho^{d-1}$, with $\rho$ lower (faster decay, more front-loading) for the depositor scenarios. After day 30 outflows continue at the 30-day average rate.
 
@@ -95,25 +95,25 @@ prev = path[d - 1] if d > 0 else 0.0
 return float(d + (hqla - prev) / (path[d] - prev))
 ```
 
-The baseline lasts 37.7 days. Scenario B has an LCR above 100% yet survives only 31.0 days because the withdrawals arrive early. The combined scenario breaches 100% and exhausts HQLA in 14.4 days. The profile is a modelling choice, not a regulatory parameter, and the survival numbers should be read as relative.
+The baseline lasts 37.7 days. Scenario B alone takes the LCR below 100% and exhausts HQLA in 17.5 days because the withdrawals arrive early. The combined scenario falls to 83.94% and exhausts HQLA in 11.0 days. The profile is a modelling choice, not a regulatory parameter, and the survival numbers should be read as relative.
 
 ## Contingency funding actions
 
-On the combined scenario the engine applies three actions, each alone and then cumulatively. Sizes are illustrative.
+On the combined scenario the engine applies three actions, each alone and then cumulatively. The repo is sized by rule: PADG 23/2025 Pasal 48(3) lets a bank use the securities in its macroprudential liquidity buffer for repo with Bank Indonesia up to 4% of rupiah deposits, IDR 55,977 bn for Mandiri. Its haircut is Bank Indonesia's schedule for monetary operations in PADG 22/2025 (SUN: 2% under one year, 5% for one to five years, 7.5% beyond), weighted by Mandiri's maturity profile: 5.8%. The renewal cut (20% of the rolled-over share) and the TD Valas size are design assumptions.
 
 | action | standalone LCR effect | standalone NSFR effect |
 |---|---|---|
-| Term repo of SBN with Bank Indonesia or interbank | -0.50 pp | 0.00 pp |
-| Stop rolling over a share of maturing performing loans | +1.24 pp | +0.19 pp |
-| TD Valas mobilisation (IDR 30,000 bn equivalent) | +7.67 pp | +1.06 pp |
+| Repo of SBN with Bank Indonesia (PLM cap) | -0.75 pp | 0.00 pp |
+| Stop rolling over a share of maturing performing loans | +1.05 pp | +0.19 pp |
+| TD Valas mobilisation (IDR 30,000 bn equivalent) | +7.10 pp | +1.06 pp |
 
-The repo result is the instructive one. In Indonesia government securities are Level 1, so repoing them swaps Level 1 securities for Level 1 cash less the repo haircut. The LCR falls slightly: the action raises IDR 37,320 bn of cash and costs IDR 1,964 bn of HQLA. Its value is liquidity without a sale into a stressed market, which the ratio does not reward. Stopping loan roll-overs raises counted inflows by IDR 5,241 bn and lowers RSF by IDR 2,620 bn. TD Valas adds IDR 30,000 bn of HQLA and IDR 15,000 bn of ASF. The TD Valas inflow is foreign-currency HQLA against mostly Rupiah outflows, so it flatters the all-currency LCR and currency-specific monitoring should be watched; the engine does not model currencies separately. Below 100% in stress, Basel allows HQLA to be used (LCR20.5) and POJK 42/2015 Pasal 3 requires notifying OJK and an action plan, with OJK approval for using HQLA below the minimum; I read that article through a summarising tool and did not confirm the 2024 amendments' effect on it. Together they lift the combined-scenario LCR from 91.03% to 99.53% and the NSFR from 103.23% to 104.48%, leaving an HQLA shortfall to 100% of IDR 1,823 bn, down from IDR 35,100 bn.
+The repo result is the instructive one. In Indonesia government securities are Level 1, so repoing them swaps Level 1 securities for Level 1 cash less the repo haircut. The LCR falls slightly: the action raises IDR 51,360 bn of cash and costs IDR 3,154 bn of HQLA. Its value is liquidity without a sale into a stressed market, which the ratio does not reward. Stopping loan roll-overs raises counted inflows by IDR 5,241 bn and lowers RSF by IDR 2,620 bn. TD Valas adds IDR 30,000 bn of HQLA and IDR 15,000 bn of ASF. The TD Valas inflow is foreign-currency HQLA against mostly Rupiah outflows, so it flatters the all-currency LCR and currency-specific monitoring should be watched; the engine does not model currencies separately. Below 100% in stress, Basel allows HQLA to be used (LCR20.5) and POJK 42/2015 Pasal 3 requires notifying OJK and an action plan, with OJK approval for using HQLA below the minimum; I read that article through a summarising tool and did not confirm the 2024 amendments' effect on it. Together they lift the combined-scenario LCR from 83.94% to 91.43% and the NSFR from 101.64% to 102.89%, leaving an HQLA shortfall to 100% of IDR 35,759 bn, down from IDR 67,846 bn.
 
 ## Limitations
 
 - **HQLA levels are not disclosed.** The base case treats all HQLA as Level 1. The cap mechanism is verified by tests and a hypothetical sensitivity, not by a disclosed split.
 - **Mixed template lines are calibrated, not derived.** Operational and non-operational deposits, facilities, contingent funding and performing-loan inflows use disclosed weighted-to-unweighted ratios. One NSFR line is back-solved.
-- **Stress and CFP inputs are illustrative.** Top-20 concentration, the Bank Indonesia repo haircut, the daily profile and action sizes are assumptions.
+- **Some stress inputs have no public source.** The concentrated-withdrawal block is related-party deposits on a consolidated basis set against a bank-only template, and the run rate comes from one historical run. The daily outflow profile, retail and facility multipliers, renewal cut and TD Valas size are design assumptions. The haircut schedule is the one in force when PADG 22/2025 was enacted (October 2025); BI publishes later changes on its settlement system, which I could not access.
 - **NSFR in stress moves through ASF only.** HQLA used is not removed from RSF.
 - **One bank, bank-only basis.** BRI's Q3 2026 template could not be retrieved, so there is no second-bank calibration. Consolidated Mandiri ratios (LCR 127.40%, NSFR 108.39%) serve as a cross-check only.
 - **Regulation text was read through a summarising fetch tool**, and the NSFR factor annex is the OJK draft. The factors that matter for this book are verified against the bank's own weighted columns, but article references should be checked against the PDFs before external use.

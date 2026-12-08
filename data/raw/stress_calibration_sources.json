@@ -1,0 +1,27 @@
+{
+  "_note": "Sourced parameters used to derive the stress and CFP calibration (scripts/derive_stress_calibration.py). Every entry carries its source; see SOURCES.md rows R-BI1, R-BI2, H1-H3, C1.",
+  "bi_monetary_operation_haircuts": {
+    "source": "PADG No. 22 Tahun 2025 (amending PADG 21/2023 on PLJP), Penjelasan Pasal 17 ayat (2): haircuts in force for BI monetary operations when the PADG was enacted (20 Oct 2025)",
+    "sun": {"lt_1y": 0.02, "1y_5y": 0.05, "gt_5y": 0.075},
+    "sbsn": {"lt_1y": 0.02, "ge_1y": 0.065},
+    "bi_securities_srbi": 0.0
+  },
+  "plm": {
+    "source": "PADG No. 23 Tahun 2025, Pasal 43(1) (PLM 4% of rupiah DPK) and Pasal 48(3) (securities usable in repo to BI capped at 4% of rupiah DPK); kept at 4%/4% by the BI Board meeting of 20-21 Oct 2026",
+    "plm_ratio_of_rupiah_dpk": 0.04,
+    "repo_cap_of_rupiah_dpk": 0.04
+  },
+  "sbn_yield_shock_2013": {
+    "source": "ADB Asia Bond Monitor, Indonesia market summary Sep 2013: between end-May and end-July 2013 'Yields climbed between 145 bps and 250 bps across the length of the curve'",
+    "low_bps": 145,
+    "high_bps": 250
+  },
+  "sbn_yield_curve_for_duration": {
+    "source": "PHEI IGSYC close 30 Nov 2026 via BCA Sekuritas FI Daily Notes 1 Dec 2026 (same source as alm-yield-curve-ftp S01); used only to compute modified duration of a par bond per maturity bucket",
+    "par_yield_pct": {"1": 6.796, "3": 7.294, "5": 7.618, "7": 7.725, "10": 7.754, "15": 7.756}
+  },
+  "deposit_run_bca_1998": {
+    "source": "Liputan6, interview with BCA President Director Jahja Setiaatmadja (2020): 'lebih dari 35 persen DPK kita ditarik mereka yang panik' (May 1998 run on BCA)",
+    "share_of_deposits_withdrawn": 0.35
+  }
+}

@@ -52,16 +52,16 @@
           "title": "Name",
           "type": "string"
         },
-        "top20_share_of_corp_deposits_dec": {
+        "large_depositor_share_of_corp_deposits_dec": {
           "maximum": 1,
           "minimum": 0,
-          "title": "Top20 Share Of Corp Deposits Dec",
+          "title": "Large Depositor Share Of Corp Deposits Dec",
           "type": "number"
         },
-        "top20_withdrawal_dec": {
+        "large_depositor_withdrawal_dec": {
           "maximum": 1,
           "minimum": 0,
-          "title": "Top20 Withdrawal Dec",
+          "title": "Large Depositor Withdrawal Dec",
           "type": "number"
         },
         "sbn_mtm_haircut_dec": {
@@ -89,8 +89,8 @@
       },
       "required": [
         "name",
-        "top20_share_of_corp_deposits_dec",
-        "top20_withdrawal_dec",
+        "large_depositor_share_of_corp_deposits_dec",
+        "large_depositor_withdrawal_dec",
         "sbn_mtm_haircut_dec",
         "retail_runoff_multiplier",
         "facility_runoff_multiplier",
@@ -125,6 +125,19 @@
     },
     "cfp": {
       "$ref": "#/$defs/CfpSpec"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
     }
   },
   "required": [

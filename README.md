@@ -33,7 +33,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/lcr_nsfr_liquidity
 
 All bank figures come from Bank Mandiri's own Q3 2026 reports; regulatory parameters from OJK and BCBS texts. Row-level sources: `data/raw/SOURCES.md`. What could not be retrieved: `docs/DATA_GAPS.md`. Deviations and simplifications: `docs/DECISIONS.md`. Equations and parameter tables: `docs/METHODOLOGY.md`.
 
-Stress shocks, the daily outflow profile and CFP action sizes are **illustrative assumptions** stored in `data/processed/stress_assumptions_illustrative.yaml`; they are not facts about any bank.
+Stress shock sizes and the CFP repo are derived from sourced data by `scripts/derive_stress_calibration.py` (Mandiri's 30 Sep 2026 financial statements, BI PADG 22/2025 haircuts and PADG 23/2025 repo cap, the 2013 SBN sell-off, the 1998 run on BCA) and written with their provenance to `data/processed/stress_calibration.yaml`. The daily outflow profile, retail and facility run-off multipliers, loan-renewal cut and TD Valas size have no public source and are labelled design assumptions.
 
 ## Posts
 

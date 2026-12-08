@@ -45,7 +45,7 @@ def test_scenario_ordering(dataset, assumptions):
     assert res["A"]["survival_days"] > res["B"]["survival_days"] > res["D"]["survival_days"]
 
 
-def test_top20_withdrawal_amount_is_share_of_disclosed_pool(dataset, assumptions):
+def test_large_depositor_withdrawal_is_share_of_disclosed_pool(dataset, assumptions):
     spec = assumptions.scenarios[1]
     _, details = st.apply_scenario(dataset, spec)
     pool = sum(
@@ -53,8 +53,8 @@ def test_top20_withdrawal_amount_is_share_of_disclosed_pool(dataset, assumptions
         for r in dataset.lcr.outflows
         if r.category in ("corp_operational", "corp_non_operational")
     )
-    assert details["top20_withdrawn_idr_bn"] == pytest.approx(
-        pool * spec.top20_share_of_corp_deposits_dec
+    assert details["large_depositor_withdrawn_idr_bn"] == pytest.approx(
+        pool * spec.large_depositor_share_of_corp_deposits_dec * spec.large_depositor_withdrawal_dec
     )
 
 
