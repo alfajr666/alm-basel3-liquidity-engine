@@ -1,0 +1,13 @@
+{
+  "_note": "Headline values only, Bank Mandiri 'Net Stable Funding Ratio (Konsolidasi)' September 2026. IDR million.",
+  "as_of": "2026-09-30",
+  "units": "IDR million",
+  "nsfr_pct": 108.39,
+  "total_asf_weighted": 1651455728,
+  "total_rsf_weighted": 1523640936,
+  "total_hqla_for_nsfr_weighted": 42315771,
+  "asf_capital_weighted": 327914860,
+  "asf_retail_weighted": 577265546,
+  "asf_corp_operational_weighted": 388786640,
+  "asf_corp_other_weighted": 356978007
+}

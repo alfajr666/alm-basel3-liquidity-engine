@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "CfpSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "repo_share_of_sbn_holdings_dec": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Repo Share Of Sbn Holdings Dec",
+          "type": "number"
+        },
+        "repo_haircut_dec": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Repo Haircut Dec",
+          "type": "number"
+        },
+        "loan_renewal_cut_share_dec": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Loan Renewal Cut Share Dec",
+          "type": "number"
+        },
+        "td_valas_mobilisation_idr_bn": {
+          "minimum": 0,
+          "title": "Td Valas Mobilisation Idr Bn",
+          "type": "number"
+        },
+        "td_valas_tenor": {
+          "enum": [
+            "6m_to_1y",
+            "ge_1y"
+          ],
+          "title": "Td Valas Tenor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo_share_of_sbn_holdings_dec",
+        "repo_haircut_dec",
+        "loan_renewal_cut_share_dec",
+        "td_valas_mobilisation_idr_bn",
+        "td_valas_tenor"
+      ],
+      "title": "CfpSpec",
+      "type": "object"
+    },
+    "StressScenarioSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "top20_share_of_corp_deposits_dec": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Top20 Share Of Corp Deposits Dec",
+          "type": "number"
+        },
+        "top20_withdrawal_dec": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Top20 Withdrawal Dec",
+          "type": "number"
+        },
+        "sbn_mtm_haircut_dec": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Sbn Mtm Haircut Dec",
+          "type": "number"
+        },
+        "retail_runoff_multiplier": {
+          "minimum": 1,
+          "title": "Retail Runoff Multiplier",
+          "type": "number"
+        },
+        "facility_runoff_multiplier": {
+          "minimum": 1,
+          "title": "Facility Runoff Multiplier",
+          "type": "number"
+        },
+        "daily_decay_rho": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Daily Decay Rho",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "top20_share_of_corp_deposits_dec",
+        "top20_withdrawal_dec",
+        "sbn_mtm_haircut_dec",
+        "retail_runoff_multiplier",
+        "facility_runoff_multiplier",
+        "daily_decay_rho"
+      ],
+      "title": "StressScenarioSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "banner": {
+      "title": "Banner",
+      "type": "string"
+    },
+    "horizon_days": {
+      "exclusiveMinimum": 0,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "survival_cap_days": {
+      "exclusiveMinimum": 0,
+      "title": "Survival Cap Days",
+      "type": "integer"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/StressScenarioSpec"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "cfp": {
+      "$ref": "#/$defs/CfpSpec"
+    }
+  },
+  "required": [
+    "banner",
+    "horizon_days",
+    "survival_cap_days",
+    "scenarios",
+    "cfp"
+  ],
+  "title": "StressAssumptions",
+  "type": "object"
+}

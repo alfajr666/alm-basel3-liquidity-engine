@@ -1,0 +1,337 @@
+{
+  "$defs": {
+    "BalanceSheet": {
+      "additionalProperties": false,
+      "properties": {
+        "total_assets_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Total Assets Idr Bn",
+          "type": "number"
+        },
+        "deposits_demand_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Deposits Demand Idr Bn",
+          "type": "number"
+        },
+        "deposits_savings_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Deposits Savings Idr Bn",
+          "type": "number"
+        },
+        "deposits_time_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Deposits Time Idr Bn",
+          "type": "number"
+        }
+      },
+      "required": [
+        "total_assets_idr_bn",
+        "deposits_demand_idr_bn",
+        "deposits_savings_idr_bn",
+        "deposits_time_idr_bn"
+      ],
+      "title": "BalanceSheet",
+      "type": "object"
+    },
+    "FlowRow": {
+      "additionalProperties": false,
+      "description": "One LCR template line, IDR bn.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "unweighted_idr_bn": {
+          "minimum": 0,
+          "title": "Unweighted Idr Bn",
+          "type": "number"
+        },
+        "weighted_idr_bn": {
+          "minimum": 0,
+          "title": "Weighted Idr Bn",
+          "type": "number"
+        },
+        "implied_rate_dec": {
+          "anyOf": [
+            {
+              "maximum": 1.0000001,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Implied Rate Dec"
+        },
+        "provenance": {
+          "default": "disclosed",
+          "enum": [
+            "disclosed",
+            "derived"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "category",
+        "unweighted_idr_bn",
+        "weighted_idr_bn"
+      ],
+      "title": "FlowRow",
+      "type": "object"
+    },
+    "HqlaComposition": {
+      "additionalProperties": false,
+      "description": "Consolidated HQLA composition as published (shares of total HQLA).",
+      "properties": {
+        "government_securities_share_dec": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Government Securities Share Dec",
+          "type": "number"
+        },
+        "bi_placements_share_dec": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Bi Placements Share Dec",
+          "type": "number"
+        },
+        "residual_share_dec": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Residual Share Dec",
+          "type": "number"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "government_securities_share_dec",
+        "bi_placements_share_dec",
+        "residual_share_dec",
+        "note"
+      ],
+      "title": "HqlaComposition",
+      "type": "object"
+    },
+    "LcrTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "hqla_total_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Hqla Total Idr Bn",
+          "type": "number"
+        },
+        "outflows": {
+          "items": {
+            "$ref": "#/$defs/FlowRow"
+          },
+          "title": "Outflows",
+          "type": "array"
+        },
+        "inflows": {
+          "items": {
+            "$ref": "#/$defs/FlowRow"
+          },
+          "title": "Inflows",
+          "type": "array"
+        },
+        "disclosed_outflows_weighted_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Disclosed Outflows Weighted Idr Bn",
+          "type": "number"
+        },
+        "disclosed_inflows_weighted_idr_bn": {
+          "minimum": 0,
+          "title": "Disclosed Inflows Weighted Idr Bn",
+          "type": "number"
+        },
+        "disclosed_net_outflows_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Disclosed Net Outflows Idr Bn",
+          "type": "number"
+        },
+        "disclosed_lcr_dec": {
+          "exclusiveMinimum": 0,
+          "title": "Disclosed Lcr Dec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "hqla_total_idr_bn",
+        "outflows",
+        "inflows",
+        "disclosed_outflows_weighted_idr_bn",
+        "disclosed_inflows_weighted_idr_bn",
+        "disclosed_net_outflows_idr_bn",
+        "disclosed_lcr_dec"
+      ],
+      "title": "LcrTemplate",
+      "type": "object"
+    },
+    "NsfrRow": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "factor",
+            "passthrough"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "buckets_idr_bn": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Buckets Idr Bn",
+          "type": "object"
+        },
+        "weighted_disclosed_idr_bn": {
+          "minimum": 0,
+          "title": "Weighted Disclosed Idr Bn",
+          "type": "number"
+        },
+        "provenance": {
+          "default": "disclosed",
+          "enum": [
+            "disclosed",
+            "derived"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "kind",
+        "weighted_disclosed_idr_bn"
+      ],
+      "title": "NsfrRow",
+      "type": "object"
+    },
+    "NsfrTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "asf_rows": {
+          "items": {
+            "$ref": "#/$defs/NsfrRow"
+          },
+          "title": "Asf Rows",
+          "type": "array"
+        },
+        "rsf_rows": {
+          "items": {
+            "$ref": "#/$defs/NsfrRow"
+          },
+          "title": "Rsf Rows",
+          "type": "array"
+        },
+        "disclosed_asf_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Disclosed Asf Idr Bn",
+          "type": "number"
+        },
+        "disclosed_rsf_idr_bn": {
+          "exclusiveMinimum": 0,
+          "title": "Disclosed Rsf Idr Bn",
+          "type": "number"
+        },
+        "disclosed_nsfr_dec": {
+          "exclusiveMinimum": 0,
+          "title": "Disclosed Nsfr Dec",
+          "type": "number"
+        },
+        "derived_fi_cb_funding_lt_6m_idr_bn": {
+          "minimum": 0,
+          "title": "Derived Fi Cb Funding Lt 6M Idr Bn",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asf_rows",
+        "rsf_rows",
+        "disclosed_asf_idr_bn",
+        "disclosed_rsf_idr_bn",
+        "disclosed_nsfr_dec",
+        "derived_fi_cb_funding_lt_6m_idr_bn"
+      ],
+      "title": "NsfrTemplate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bank": {
+      "title": "Bank",
+      "type": "string"
+    },
+    "basis": {
+      "enum": [
+        "bank_only",
+        "consolidated"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "as_of": {
+      "title": "As Of",
+      "type": "string"
+    },
+    "units": {
+      "title": "Units",
+      "type": "string"
+    },
+    "lcr": {
+      "$ref": "#/$defs/LcrTemplate"
+    },
+    "nsfr": {
+      "$ref": "#/$defs/NsfrTemplate"
+    },
+    "hqla_composition_consolidated": {
+      "$ref": "#/$defs/HqlaComposition"
+    },
+    "balance_sheet": {
+      "$ref": "#/$defs/BalanceSheet"
+    },
+    "consolidated_check": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Consolidated Check",
+      "type": "object"
+    }
+  },
+  "required": [
+    "bank",
+    "basis",
+    "as_of",
+    "units",
+    "lcr",
+    "nsfr",
+    "hqla_composition_consolidated",
+    "balance_sheet",
+    "consolidated_check"
+  ],
+  "title": "BankDataset",
+  "type": "object"
+}

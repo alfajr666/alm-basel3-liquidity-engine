@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alm-basel3-liquidity-engine"
+version = "0.1.0"
+description = "Basel III LCR and NSFR engine calibrated to Indonesian (OJK) rules and Bank Mandiri's Q3 2026 disclosure"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Gilang Fajar Wijayanto" }]
+dependencies = ["numpy", "pandas", "scipy", "plotly", "pydantic>=2", "pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

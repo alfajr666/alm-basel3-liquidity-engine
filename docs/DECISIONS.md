@@ -1,0 +1,18 @@
+# Decisions and deviations
+
+1. **Pydantic models live in `src/alm_liquidity/schemas.py`, not in `data/schemas/`.** ARCHITECTURE section 1 places the models under `data/schemas/`. Importable code belongs in the package, so `data/schemas/` holds the JSON Schema exports (`BankDataset.schema.json`, `StressAssumptions.schema.json`) written by `scripts/run_pipeline.py`.
+2. **Single-bank calibration (Bank Mandiri, bank-only).** BRI's template was not retrievable (DATA_GAPS 1). Bank-only rather than consolidated because the NSFR row-level template is the bank-only report; consolidated LCR and NSFR are used as cross-checks only.
+3. **PDF transcription.** Raw JSON files are transcriptions of the printed tables (IDR million as printed), not PDF copies, because the shell could not download. Footing tests guard against transcription errors. Printed rounding (IDR 1 to 3 million) is tolerated in those tests.
+4. **HQLA treated as Level 1.** Government securities (44.13%) and BI placements (33.30%) are Level 1 under POJK 42/2015 Pasal 10; the 22.57% residual is described only as cash and other. The base case uses Level 1 for all of it. The cap mechanism is exercised by unit tests and by the hypothetical sensitivity (residual as Level 2B: cap adjustment shown in the notebook).
+5. **Implied rates on mixed lines.** For lines mixing statutory rates the engine uses disclosed weighted/unweighted, checked to lie inside the statutory range. Consequently the headline LCR reproduction is partly by construction; the independent evidence is the single-rate lines (about 51% of weighted outflows) and the range checks. This is reported, not hidden.
+6. **Back-solved FI / central-bank funding (derived).** Flagged `provenance: "derived"` in the processed data and in the notebook.
+7. **NSFR factor table from the OJK draft annex plus BCBS.** The final POJK 50/2017 Lampiran I was not extractable. Factors for the Mandiri book were verified against the bank's weighted column. Items outside Mandiri's book (e.g. Level 2A/2B HQLA RSF 15%/50%, encumbered assets) come from the draft annex only.
+8. **Derivative liabilities and off-balance-sheet RSF are passed through** at the disclosed weighted values (the extraction did not give a reliable unweighted figure or factor for derivative liabilities). The OBS factor (5%) is in `params.py` but unused for the calibrated book.
+9. **TD Valas sized in IDR-equivalent**, so no JISDOR rate is used (the spec's JISDOR rule applies only when FX conversion is needed).
+10. **Survival horizon design.** Geometric daily profile and flat tail after day 30 are modelling choices (METHODOLOGY section 5), not regulatory.
+11. **Repo action is LCR-negative by design.** In Indonesia SBN is Level 1, so repoing it swaps HQLA for HQLA less a haircut. The action is shown for its liquidity value, not as an LCR lever.
+12. **NSFR in stress moves through ASF only**; RSF is held constant (conservative for HQLA used, aggressive for loans funded). Stated as a limitation.
+13. **Notebook uses package code rather than reimplementing it**, so the notebook and tests exercise the same functions.
+14. **Pydantic v2 `ConfigDict(extra="forbid")`** on all models so input drift fails loudly.
+15. **Python >= 3.12 (architect amendment).** numpy 2.5.3 and scipy 1.18.1 require Python 3.12 or newer, so `requires-python`, the black target, the CI matrix (3.12 and 3.13) and the README badge use 3.12+ instead of the 3.11 + 3.12 in ARCHITECTURE section 1. The Colab setup cell installs only packages that are missing and never reinstalls numpy, pandas or scipy.
+16. **No IndONIA or other market-rate data is used** in this repo, so the post-cutoff fixing convention does not apply.

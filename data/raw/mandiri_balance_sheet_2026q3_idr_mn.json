@@ -1,0 +1,13 @@
+{
+  "_note": "From Bank Mandiri 'Publikasi Q3 2026' (English), financial statement summary. IDR million. Securities / BI placements / loans lines were not reliably readable in the extraction and are therefore not recorded.",
+  "as_of": "2026-09-30",
+  "units": "IDR million",
+  "total_assets_consolidated": 2829948026,
+  "total_assets_bank_only": 2588298318,
+  "total_equity_consolidated": 293750669,
+  "total_equity_bank_only": 294041482,
+  "deposits_bank_only": {"demand": 679138558, "savings": 594297501, "time": 531174024},
+  "deposits_consolidated": {"demand": 710146853, "savings": 721231509, "time": 674385789},
+  "ldr_pct": 91.20,
+  "car_pct": 18.39
+}

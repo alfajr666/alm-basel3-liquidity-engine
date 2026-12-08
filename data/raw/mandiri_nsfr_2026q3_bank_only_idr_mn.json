@@ -1,0 +1,35 @@
+{
+  "_note": "Transcribed from PT Bank Mandiri (Persero) Tbk 'Net Stable Funding Ratio (Individu)' September 2026 block. IDR million as printed. Buckets: [no_maturity, lt_6m, 6m_to_1y, ge_1y, weighted]; null = '-'. Source column positions for 'Modal' confirmed: 271,325,019 in no-maturity, 16,736,031 in >=1y. Rows 12/13/27/28 carry no Sept values in the extraction. Derivative rows 29/30 and rows 15, 32 are printed as a single weighted value.",
+  "as_of": "2026-09-30",
+  "units": "IDR million",
+  "asf": {
+    "capital": [271325019, null, null, 16736031, 288061050],
+    "retail_stable": [321867525, 3553196, 111034, 30629, 309285796],
+    "retail_less_stable": [150990263, 117026186, 2606552, 382969, 243943670],
+    "corp_operational": [777340522, null, null, null, 388670261],
+    "corp_other": [15391958, 487740058, 46444581, 114997977, 311532052],
+    "interdependent_liabilities": [null, 11684375, 34999, 644446, null],
+    "other_liabilities_equity": [42951622, 20001520, null, null, null],
+    "total_asf": 1541492829
+  },
+  "rsf": {
+    "hqla_for_nsfr": [null, null, null, null, 40969096],
+    "operational_deposits_at_fi": [64646651, null, null, null, 32323325],
+    "loans_fi_secured_level1": [null, 19433445, null, null, 1943344],
+    "loans_fi_other": [null, 20373312, 8182932, 41446621, 48594084],
+    "loans_nonfi_gt35rw": [null, 194133253, 113696271, 900055645, 918962060],
+    "loans_nonfi_le35rw": [null, 16966182, 14532194, 251942737, 179511967],
+    "mortgages_gt35rw": [null, 54720, 160216, 61605051, 52471761],
+    "mortgages_le35rw": [null, 944, 4250, 97414, 65916],
+    "securities_performing_non_hqla": [null, 2797511, 5202808, 14911066, 16674566],
+    "interdependent_assets": [null, 11684375, 34999, 644446, null],
+    "other_assets_ex_derivatives": [null, 16113836, 235260, 103724984, 105064573],
+    "derivative_assets": [null, null, null, null, 1675549],
+    "derivative_liabilities_gross": [null, null, null, null, 3424260],
+    "off_balance_sheet": [null, null, null, null, 14821922],
+    "total_rsf": 1416502425
+  },
+  "nsfr_pct": 108.82,
+  "nsfr_pct_prior_quarter_june_2026": 106.64,
+  "rsf_row17_loans_and_securities_weighted_total": 1218223699
+}

@@ -1,0 +1,14 @@
+# Data gaps
+
+| # | what could not be retrieved | impact | what was done |
+|---|---|---|---|
+| 1 | BRI (BBRI) Q3 2026 LCR and NSFR disclosure tables. The bri.co.id page fetch failed and no article quoted the ratios. Only press figures for LDR (87.8%) and DPK are available, which do not calibrate a template. | No second-bank calibration. | Dropped the dependency. Calibrated to Bank Mandiri only. BRI is not used anywhere in the engine or posts. |
+| 2 | Bank Mandiri top-20 depositor concentration. Not in the Q3 2026 LCR, NSFR or publication documents read. | Scenario B needs the share of corporate deposits held by the largest depositors. | The share (10%) is an **illustrative assumption** in `data/processed/stress_assumptions_illustrative.yaml`, bannered in the notebook and posts. |
+| 3 | HQLA by level (1, 2A, 2B) for Bank Mandiri. Only the total and the SBN (44.13%) and BI placement (33.30%) shares of consolidated HQLA are published. | The cap mechanism cannot be calibrated to a disclosed level split. | Base case treats disclosed HQLA as Level 1. A hypothetical sensitivity (residual relabelled Level 2A / 2B) shows the effect of the caps. The cap is tested separately with hand-computed cases. |
+| 4 | Bank Indonesia repo haircut schedule. | CFP repo capacity needs a haircut. | 5% **illustrative assumption**, labelled as such. |
+| 5 | Final Lampiran I of POJK 42/2015 (cap formula) and POJK 50/2017 (ASF/RSF tables): annex pages are images in the PDFs. BCBS LCR30.38-30.39 (closed-form cap formulas) are images on the BIS page. | Formula and factors could not be quoted from final Indonesian annex text. | Used BCBS LCR30.35-30.36 for the cap ratios, the OJK draft annex for factor tables, and verified the factors that matter against Mandiri's own weighted columns (METHODOLOGY section 4). Verify against the annex before external publication. |
+| 6 | Mandiri securities, BI placements and loan lines of the Q3 2026 balance sheet (table layout garbled in the extraction). | None for the engine; loans enter through the NSFR template. | Not recorded. |
+| 7 | Disaggregation of mixed template lines (operational deposits by insurance status, non-operational by counterparty, facilities, contingent funding, performing-loan inflows, FI funding inside "other corporate funding"). | Model uses disclosed weighted/unweighted ratios on these lines. | Ratios checked against statutory ranges; the FI funding row is back-solved and flagged `derived` (labelled "derived" in the processed data, the notebook and post 1). |
+| 8 | Stress shock sizes, daily outflow profile, CFP action sizes. Not data; design choices. | Stress and CFP outputs are illustrative. | Stored only in the file whose name contains `illustrative`; bannered. |
+
+Retrieval caveat: the shell could not download PDFs (proxy 403), so documents were read through a summarising fetch tool and every subtotal was re-added in tests. See `data/raw/SOURCES.md`.

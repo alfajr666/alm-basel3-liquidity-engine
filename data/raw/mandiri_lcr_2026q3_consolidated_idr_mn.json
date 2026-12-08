@@ -1,0 +1,30 @@
+{
+  "_note": "Transcribed from PT Bank Mandiri (Persero) Tbk 'Liquidity Coverage Ratio (Konsolidasi)' Triwulan III 2026 (same PDF as the bank-only table). IDR million as printed; [unweighted, weighted]. Row 5 secured funding and the exact unweighted total outflow were not legible in the extraction; total weighted outflows (609,617,454) is printed. Used only as a secondary cross-check.",
+  "as_of": "2026-09-30",
+  "units": "IDR million",
+  "total_hqla": 390461496,
+  "rows": {
+    "3a_retail_stable": [327942918, 16397146],
+    "3b_retail_less_stable": [218249577, 21824958],
+    "3_retail_total": [546192495, 38222104],
+    "4a_corp_operational": [682613196, 162556824],
+    "4b_corp_non_operational": [238559638, 121571330],
+    "4c_unsecured_debt": [857377, 857377],
+    "4_corp_total": [922030211, 284985532],
+    "6a_derivatives": [261913387, 261913387],
+    "6d_credit_liquidity_facilities": [28333604, 3374524],
+    "6e_other_contractual_lending": [null, 31159],
+    "6f_contingent_funding": [303626032, 9170151],
+    "6g_other_contractual_outflows": [10858042, 10858042],
+    "6_additional_total": [604731065, 285347264],
+    "8_secured_lending_inflow": [7847399, 676081],
+    "9_performing_inflow": [69557680, 40984177],
+    "10_other_inflow": [261476799, 261474728],
+    "11_total_inflow": [338881879, 303134986]
+  },
+  "total_weighted_outflows": 609617454,
+  "total_weighted_inflows": 303134986,
+  "net_cash_outflows": 306482468,
+  "lcr_pct": 127.40,
+  "hqla_composition_text": "HQLA of Bank Mandiri Group Q3 2026 Rp 390.46 T, dominated by Indonesian government securities (44.13%) and placements at Bank Indonesia (33.30%) (Qualitative assessment point 3)."
+}

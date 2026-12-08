@@ -1,0 +1,43 @@
+# SOURCES: provenance of every real-world figure and regulatory parameter
+
+Retrieval date for all rows: **2026-12-08**. Data cutoff: 2026-11-30 (the latest bank disclosure is the Q3 2026 report, position **2026-09-30**; no later bank liquidity disclosure exists at the cutoff).
+
+**Retrieval method (read this).** The build shell's network is restricted (HTTP 403 from the proxy on `bankmandiri.co.id`), so no PDF could be downloaded. All documents below were read through a web-fetch tool that returns a model-generated reading of the page, not a byte copy. For the Mandiri disclosures the fetch was repeated row by row, and **every subtotal was re-added** from the transcribed rows (see `tests/test_data_reconciliation.py`; all LCR and NSFR template subtotals tie to the printed totals within IDR 1 million). Regulatory parameters were cross-checked by reproducing Mandiri's own weighted columns (see `docs/METHODOLOGY.md`, section 6). Even so, treat the regulatory rows as "read through a summarising tool" and verify article numbers against the PDFs before external publication.
+
+## Bank data (all primary: the bank's own published reports)
+
+| dataset | value(s) / file | as-of date | source URL | retrieval date | location in source | primary/secondary |
+|---|---|---|---|---|---|---|
+| Mandiri LCR, bank-only (Individu) | `raw/mandiri_lcr_2026q3_bank_only_idr_mn.json`: HQLA IDR 364,113,242 mn; weighted outflows 588,245,386 mn; weighted inflows 298,745,969 mn; net cash outflows 289,499,417 mn; LCR 125.77% (Q2 2026: 123.40%) | 2026-09-30 | https://www.bankmandiri.co.id/documents/38265486/0/2026+Q3+-+Liquidity+Coverage+Ratio+%28Individu+Konsolidasi%29.pdf/10d06bf8-af62-ec91-c368-003bfb999f80?t=1793939735815 (listing page: https://www.bankmandiri.co.id/en/web/ir/liquidity-coverage-ratio-lcr-) | 2026-12-08 | Table "Individu", template rows 1-14 | primary |
+| Mandiri LCR, consolidated | `raw/mandiri_lcr_2026q3_consolidated_idr_mn.json`: HQLA 390,461,496 mn; net cash outflows 306,482,468 mn; LCR 127.40% (Q2 2026: 125.30%) | 2026-09-30 | same PDF as above | 2026-12-08 | Table "Konsolidasi", rows 1-14 | primary |
+| Mandiri HQLA composition (consolidated) | Government securities 44.13% and placements at Bank Indonesia 33.30% of HQLA; no Level 1/2A/2B split is published | 2026-09-30 | same PDF as above | 2026-12-08 | Qualitative assessment, point 3 | primary |
+| Mandiri NSFR, bank-only (Individu) | `raw/mandiri_nsfr_2026q3_bank_only_idr_mn.json`: ASF 1,541,492,829 mn; RSF 1,416,502,425 mn; NSFR 108.82% (June 2026: 106.64%); per-row unweighted by maturity bucket and weighted | 2026-09-30 | https://www.bankmandiri.co.id/documents/38265486/0/2026+Q3+-+Net+Stable+Funding+Ratio+%28Individu%29.pdf/558b188e-4f9a-0bdf-5a26-317a29820ab0?t=1793939807705 (listing: https://www.bankmandiri.co.id/en/web/ir/net-stable-funding-ratio-nsfr-) | 2026-12-08 | Table rows 1-34, September 2026 block | primary |
+| Mandiri NSFR, consolidated (headline) | `raw/mandiri_nsfr_2026q3_consolidated_headline_idr_mn.json`: NSFR 108.39%, ASF 1,651,455,728 mn, RSF 1,523,640,936 mn | 2026-09-30 | https://www.bankmandiri.co.id/documents/38265486/0/2026+Q3+-+Net+Stable+Funding+Ratio+%28Konsolidasi%29.pdf/755f0626-8ce9-3b08-5042-e014b6c1a44c?t=1793939832583 | 2026-12-08 | Summary rows | primary |
+| Mandiri balance sheet totals | `raw/mandiri_balance_sheet_2026q3_idr_mn.json`: total assets bank-only 2,588,298,318 mn (consolidated 2,829,948,026 mn); bank-only deposits demand 679,138,558 / savings 594,297,501 / time 531,174,024 mn; LDR 91.20% | 2026-09-30 | https://www.bankmandiri.co.id/documents/38265486/0/Publikasi+Q3+2026_English+Final.pdf/2eb16d34-6e4b-0404-5ddd-95f1490e1c30?t=1792770058375 | 2026-12-08 | Statement of financial position and ratio table (column order partly ambiguous in extraction; liabilities+equity reconcile to total assets) | primary |
+
+## Regulatory parameters
+
+| dataset | value(s) / file | as-of date | source URL | retrieval date | location in source | primary/secondary |
+|---|---|---|---|---|---|---|
+| POJK 42/POJK.03/2015 (LCR), base regulation | LCR minimum 100% (Pasal 2(4)); Level 1 no haircut (Pasal 10(2)); Level 2A haircut 15% (Pasal 11(2)); Level 2B haircuts 25% RMBS, 50% other (Pasal 12(2)); Level 2 cap 40% (Pasal 7(3)); Level 2B cap 15% (Pasal 7(4)); inflow cap 75% (Pasal 41(3)); run-off rates Pasal 17-40; inflow rates Pasal 42-49 (full list in `src/alm_liquidity/params.py`) | text as amended to 2024 | https://peraturan.go.id/files/ojk42-2015bt.pdf (explanations: https://peraturan.go.id/files/ojk42-2015pjl.pdf) | 2026-12-08 | Pasal 7, 10-12, 17-49 | primary |
+| POJK 19/2024 (amends POJK 42/2015) | HQLA definition and Level 1/2B wording; scope extended to all conventional commercial banks incl. KBMI 1; daily calculation and monthly/quarterly reporting for KBMI 1 from December 2024; ILAAP basis (Pasal 51); effective on promulgation (signed 2024-11-01) | 2024-11-01 | https://peraturan.go.id/filespengundangan/peraturan-ojk-no-19-tahun-2024.pdf ; press release https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Perkuat-Bank-Umum-OJK-Terbitkan-Ketentuan-Perubahan-Tentang-LCR-dan-NSFR-POJK-19-2024.aspx | 2026-12-08 | Pasal I angka 1-10 | primary |
+| POJK 50/POJK.03/2017 (NSFR), base regulation | NSFR minimum 100% (Pasal 2(4)); ASF/RSF = carrying value x factor (Pasal 5(2)-(3)); factors are in Lampiran I (annex text not extractable from the PDF) | text as amended | https://peraturan.go.id/files/ojk50-2017bt.pdf | 2026-12-08 | Pasal 2, 5 | primary |
+| POJK 20/2024 (amends POJK 50/2017) | Scope extended to KBMI 1; only stage 2 and stage 3 CKPN deducted from carrying value (Pasal 5 explanation); effective on promulgation (signed 2024-11-01) | 2024-11-01 | https://peraturan.go.id/filespengundangan/peraturan-ojk-no-20-tahun-2024.pdf | 2026-12-08 | Pasal I angka 1-6 | primary |
+| NSFR ASF/RSF factor tables | ASF 100/95/90/50/0%; RSF 0/5/10/15/50/65/85/100%; off-balance-sheet 5% and trade finance 3%. Taken from the OJK **draft** (RPOJK) annex because the final Lampiran I text could not be extracted; the factors that matter for the Mandiri book are independently reproduced by Mandiri's weighted columns | draft (2016-17) | https://ojk.go.id:443/id/regulasi/otoritas-jasa-keuangan/rancangan-regulasi/Documents/Lampiran%20RPOJK%20NSFR-%20Pedoman%20%20%20Perhitungan%20dan%20Penyusunan%20Laporan%20NSFR.pdf | 2026-12-08 | Lampiran I sections III.B (ASF), IV.D-E (RSF), VII | primary (draft) |
+| BCBS Basel Framework LCR30 | Caps and adjusted-amount definitions: Level 2 <= 40% (LCR30.31), Level 2B <= 15% (LCR30.33), caps determined after haircuts (30.34), max adjusted Level 2 = 2/3 of adjusted Level 1 (30.35), max adjusted Level 2B = 15/85 x (L1 + L2A) (30.36), adjusted-amount definitions (30.37). The closed-form Max() formulas are LCR30.38-30.39, which are images on the BIS page and were not retrievable as text; the implementation encodes them from 30.35-30.36 | in force 2019-12-15 | https://www.bis.org/basel_framework/chapter/LCR/30.htm | 2026-12-08 | LCR30.31-30.39 | primary |
+| BCBS Basel Framework NSF30 | ASF 100% / 95% / 90% / 50% / 0% (NSF30.10-30.14); 65% or 85% for loans without stated maturity by risk weight (30.17); encumbrance (30.20) | version page | https://www.bis.org/basel_framework/chapter/NSF/30.htm | 2026-12-08 | NSF30.10-30.24 | primary |
+
+| BCBS LCR20.5 and POJK 42/2015 Pasal 3 | Use of HQLA in stress; notification, analysis and action plan when LCR may fall below 100%; OJK approval for HQLA use below 100% (Pasal 3(3)) | in force | https://www.bis.org/basel_framework/chapter/LCR/20.htm ; https://peraturan.go.id/files/ojk42-2015bt.pdf | 2026-12-08 | LCR20.5; Pasal 3, 63 | primary |
+
+## Not retrieved (see `docs/DATA_GAPS.md`)
+
+| item | status |
+|---|---|
+| BRI (BBRI) Q3 2026 LCR / NSFR template | not retrievable (bri.co.id fetch failed; no article quotes the ratio). BRI Q3 2026 LDR 87.8% and DPK Rp1,651 trillion are in the press (secondary, https://katadata.co.id/finansial/korporasi/6afbbfa8e2700/bri-jaga-keseimbangan-kredit-dan-sumber-pendanaan-ldr-capai-level-87-8) but are not used by the engine. |
+| Mandiri top-20 depositor concentration | not disclosed in the Q3 2026 documents read |
+| Bank Indonesia repo haircut schedule | not retrieved |
+| Final Lampiran I of POJK 42/2015 (cap formula) and POJK 50/2017 (factor tables) | not extractable |
+
+## Illustrative / assumed inputs (not real-world figures)
+
+`data/processed/stress_assumptions_illustrative.yaml` holds scenario shock sizes, the daily outflow profile and the contingency funding plan (CFP) action sizes. They are modelling assumptions chosen for transparency, not facts about any bank or regulator, and are bannered as such in the notebook and both posts.

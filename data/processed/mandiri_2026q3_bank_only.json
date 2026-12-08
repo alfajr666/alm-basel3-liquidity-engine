@@ -1,0 +1,372 @@
+{
+  "bank": "PT Bank Mandiri (Persero) Tbk",
+  "basis": "bank_only",
+  "as_of": "2026-09-30",
+  "units": "IDR bn",
+  "lcr": {
+    "hqla_total_idr_bn": 364113.242,
+    "outflows": [
+      {
+        "code": "3a_retail_stable",
+        "label": "Retail and small-business stable deposits",
+        "category": "retail_stable",
+        "unweighted_idr_bn": 312170.775,
+        "weighted_idr_bn": 15608.539,
+        "implied_rate_dec": 0.05000000080084371,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "3b_retail_less_stable",
+        "label": "Retail and small-business less stable",
+        "category": "retail_less_stable",
+        "unweighted_idr_bn": 213971.024,
+        "weighted_idr_bn": 21397.102,
+        "implied_rate_dec": 0.099999998130588,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "4a_corp_operational",
+        "label": "Corporate operational deposits",
+        "category": "corp_operational",
+        "unweighted_idr_bn": 682463.037,
+        "weighted_idr_bn": 162521.904,
+        "implied_rate_dec": 0.23814022912423313,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "4b_corp_non_operational",
+        "label": "Corporate non-operational funding",
+        "category": "corp_non_operational",
+        "unweighted_idr_bn": 221576.648,
+        "weighted_idr_bn": 111633.008,
+        "implied_rate_dec": 0.5038121526235924,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "4c_unsecured_debt",
+        "label": "Own unsecured debt securities",
+        "category": "unsecured_debt",
+        "unweighted_idr_bn": 857.377,
+        "weighted_idr_bn": 857.377,
+        "implied_rate_dec": 1.0,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "6a_derivatives",
+        "label": "Derivative outflows",
+        "category": "derivatives",
+        "unweighted_idr_bn": 261913.387,
+        "weighted_idr_bn": 261913.387,
+        "implied_rate_dec": 1.0,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "6d_credit_liquidity_facilities",
+        "label": "Undrawn credit and liquidity facilities",
+        "category": "credit_liquidity_facilities",
+        "unweighted_idr_bn": 28293.654,
+        "weighted_idr_bn": 3370.585,
+        "implied_rate_dec": 0.11912865690659821,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "6f_contingent_funding",
+        "label": "Other contingent funding obligations",
+        "category": "contingent_funding",
+        "unweighted_idr_bn": 303626.032,
+        "weighted_idr_bn": 9170.151,
+        "implied_rate_dec": 0.030202123775737385,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "6g_other_contractual_outflows",
+        "label": "Other contractual outflows",
+        "category": "other_contractual_outflows",
+        "unweighted_idr_bn": 1773.333,
+        "weighted_idr_bn": 1773.333,
+        "implied_rate_dec": 1.0,
+        "provenance": "disclosed"
+      }
+    ],
+    "inflows": [
+      {
+        "code": "8_secured_lending_inflow",
+        "label": "Secured lending",
+        "category": "secured_lending",
+        "unweighted_idr_bn": 6487.217,
+        "weighted_idr_bn": 0.0,
+        "implied_rate_dec": 0.0,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "9_performing_inflow",
+        "label": "Fully performing exposures",
+        "category": "performing",
+        "unweighted_idr_bn": 63477.24,
+        "weighted_idr_bn": 37273.312,
+        "implied_rate_dec": 0.5871917556591938,
+        "provenance": "disclosed"
+      },
+      {
+        "code": "10_other_inflow",
+        "label": "Other cash inflows (incl. derivative receivables)",
+        "category": "other",
+        "unweighted_idr_bn": 261472.657,
+        "weighted_idr_bn": 261472.657,
+        "implied_rate_dec": 1.0,
+        "provenance": "disclosed"
+      }
+    ],
+    "disclosed_outflows_weighted_idr_bn": 588245.386,
+    "disclosed_inflows_weighted_idr_bn": 298745.969,
+    "disclosed_net_outflows_idr_bn": 289499.417,
+    "disclosed_lcr_dec": 1.2577
+  },
+  "nsfr": {
+    "asf_rows": [
+      {
+        "category": "capital",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 271325.019,
+          "ge_1y": 16736.031
+        },
+        "weighted_disclosed_idr_bn": 288061.05,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "retail_stable",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 321867.525,
+          "lt_6m": 3553.196,
+          "6m_to_1y": 111.034,
+          "ge_1y": 30.629
+        },
+        "weighted_disclosed_idr_bn": 309285.796,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "retail_less_stable",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 150990.263,
+          "lt_6m": 117026.186,
+          "6m_to_1y": 2606.552,
+          "ge_1y": 382.969
+        },
+        "weighted_disclosed_idr_bn": 243943.67,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "corp_operational",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 777340.522
+        },
+        "weighted_disclosed_idr_bn": 388670.261,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "corp_nonfi_other",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 15391.958,
+          "lt_6m": 346623.569,
+          "6m_to_1y": 46444.581,
+          "ge_1y": 114997.977
+        },
+        "weighted_disclosed_idr_bn": 311532.052,
+        "provenance": "derived"
+      },
+      {
+        "category": "fi_cb_funding",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 141116.489
+        },
+        "weighted_disclosed_idr_bn": 0.0,
+        "provenance": "derived"
+      },
+      {
+        "category": "interdependent_liabilities",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 11684.375,
+          "6m_to_1y": 34.999,
+          "ge_1y": 644.446
+        },
+        "weighted_disclosed_idr_bn": 0.0,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "other_liabilities",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 42951.622,
+          "lt_6m": 20001.52
+        },
+        "weighted_disclosed_idr_bn": 0.0,
+        "provenance": "disclosed"
+      }
+    ],
+    "rsf_rows": [
+      {
+        "category": "hqla_for_nsfr",
+        "kind": "passthrough",
+        "buckets_idr_bn": {},
+        "weighted_disclosed_idr_bn": 40969.096,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "operational_deposits_at_fi",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "no_maturity": 64646.651
+        },
+        "weighted_disclosed_idr_bn": 32323.325,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "loans_fi_secured_level1",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 19433.445
+        },
+        "weighted_disclosed_idr_bn": 1943.344,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "loans_fi_other",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 20373.312,
+          "6m_to_1y": 8182.932,
+          "ge_1y": 41446.621
+        },
+        "weighted_disclosed_idr_bn": 48594.084,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "loans_nonfi_gt35rw",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 194133.253,
+          "6m_to_1y": 113696.271,
+          "ge_1y": 900055.645
+        },
+        "weighted_disclosed_idr_bn": 918962.06,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "loans_nonfi_le35rw",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 16966.182,
+          "6m_to_1y": 14532.194,
+          "ge_1y": 251942.737
+        },
+        "weighted_disclosed_idr_bn": 179511.967,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "mortgages_gt35rw",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 54.72,
+          "6m_to_1y": 160.216,
+          "ge_1y": 61605.051
+        },
+        "weighted_disclosed_idr_bn": 52471.761,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "mortgages_le35rw",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 0.944,
+          "6m_to_1y": 4.25,
+          "ge_1y": 97.414
+        },
+        "weighted_disclosed_idr_bn": 65.916,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "securities_performing_non_hqla",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 2797.511,
+          "6m_to_1y": 5202.808,
+          "ge_1y": 14911.066
+        },
+        "weighted_disclosed_idr_bn": 16674.566,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "interdependent_assets",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 11684.375,
+          "6m_to_1y": 34.999,
+          "ge_1y": 644.446
+        },
+        "weighted_disclosed_idr_bn": 0.0,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "other_assets_ex_derivatives",
+        "kind": "passthrough",
+        "buckets_idr_bn": {},
+        "weighted_disclosed_idr_bn": 105064.573,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "derivative_assets",
+        "kind": "factor",
+        "buckets_idr_bn": {
+          "lt_6m": 1675.549
+        },
+        "weighted_disclosed_idr_bn": 1675.549,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "derivative_liabilities_gross",
+        "kind": "passthrough",
+        "buckets_idr_bn": {},
+        "weighted_disclosed_idr_bn": 3424.26,
+        "provenance": "disclosed"
+      },
+      {
+        "category": "off_balance_sheet",
+        "kind": "passthrough",
+        "buckets_idr_bn": {},
+        "weighted_disclosed_idr_bn": 14821.922,
+        "provenance": "disclosed"
+      }
+    ],
+    "disclosed_asf_idr_bn": 1541492.829,
+    "disclosed_rsf_idr_bn": 1416502.425,
+    "disclosed_nsfr_dec": 1.0881999999999998,
+    "derived_fi_cb_funding_lt_6m_idr_bn": 141116.489
+  },
+  "hqla_composition_consolidated": {
+    "government_securities_share_dec": 0.4413,
+    "bi_placements_share_dec": 0.333,
+    "residual_share_dec": 0.2257,
+    "note": "Shares of consolidated HQLA (Rp 390.46 T), LCR report Q3 2026, qualitative assessment point 3. The residual (cash and any other securities) is not split by HQLA level in the disclosure."
+  },
+  "balance_sheet": {
+    "total_assets_idr_bn": 2588298.318,
+    "deposits_demand_idr_bn": 679138.558,
+    "deposits_savings_idr_bn": 594297.501,
+    "deposits_time_idr_bn": 531174.024
+  },
+  "consolidated_check": {
+    "lcr_dec": 1.274,
+    "hqla_idr_bn": 390461.496,
+    "net_outflows_idr_bn": 306482.468,
+    "nsfr_dec": 1.0839,
+    "asf_idr_bn": 1651455.728,
+    "rsf_idr_bn": 1523640.936
+  }
+}

@@ -1,0 +1,44 @@
+# ILLUSTRATIVE ASSUMPTIONS. None of these values is a real-world figure or a regulatory parameter.
+# They are scenario design choices so the engine can be exercised; change them and re-run
+# scripts/run_pipeline.py. Why each one is needed:
+#   - Mandiri does not publish top-20 depositor concentration (docs/DATA_GAPS.md).
+#   - The Bank Indonesia repo haircut schedule was not retrieved (docs/DATA_GAPS.md).
+#   - A daily outflow profile is not part of the LCR template.
+banner: "Illustrative stress and contingency-funding assumptions; not sourced facts."
+horizon_days: 30
+survival_cap_days: 365
+scenarios:
+  - name: "A. Regulatory baseline"
+    top20_share_of_corp_deposits_dec: 0.0
+    top20_withdrawal_dec: 0.0
+    sbn_mtm_haircut_dec: 0.0
+    retail_runoff_multiplier: 1.0
+    facility_runoff_multiplier: 1.0
+    daily_decay_rho: 0.97
+  - name: "B. Top-20 corporate depositor withdrawal"
+    top20_share_of_corp_deposits_dec: 0.10
+    top20_withdrawal_dec: 1.0
+    sbn_mtm_haircut_dec: 0.0
+    retail_runoff_multiplier: 1.0
+    facility_runoff_multiplier: 1.0
+    daily_decay_rho: 0.85
+  - name: "C. Market-wide: SBN haircut widening and higher retail run-off"
+    top20_share_of_corp_deposits_dec: 0.0
+    top20_withdrawal_dec: 0.0
+    sbn_mtm_haircut_dec: 0.05
+    retail_runoff_multiplier: 2.0
+    facility_runoff_multiplier: 1.5
+    daily_decay_rho: 0.93
+  - name: "D. Combined (B and C)"
+    top20_share_of_corp_deposits_dec: 0.10
+    top20_withdrawal_dec: 1.0
+    sbn_mtm_haircut_dec: 0.05
+    retail_runoff_multiplier: 2.0
+    facility_runoff_multiplier: 1.5
+    daily_decay_rho: 0.85
+cfp:
+  repo_share_of_sbn_holdings_dec: 0.25
+  repo_haircut_dec: 0.05
+  loan_renewal_cut_share_dec: 0.20
+  td_valas_mobilisation_idr_bn: 30000.0
+  td_valas_tenor: "6m_to_1y"
