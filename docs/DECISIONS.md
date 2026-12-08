@@ -14,5 +14,5 @@
 12. **NSFR in stress moves through ASF only**; RSF is held constant (conservative for HQLA used, aggressive for loans funded). Stated as a limitation.
 13. **Notebook uses package code rather than reimplementing it**, so the notebook and tests exercise the same functions.
 14. **Pydantic v2 `ConfigDict(extra="forbid")`** on all models so input drift fails loudly.
-15. **Python >= 3.12 (architect amendment).** numpy 2.5.3 and scipy 1.18.1 require Python 3.12 or newer, so `requires-python`, the black target, the CI matrix (3.12 and 3.13) and the README badge use 3.12+ instead of the 3.11 + 3.12 in ARCHITECTURE section 1. The Colab setup cell installs only packages that are missing and never reinstalls numpy, pandas or scipy.
+15. **Python >= 3.12 (architect amendment).** numpy 2.5.3 and scipy 1.18.1 require Python 3.12 or newer, so `requires-python`, the black target and the README badge use 3.12+ instead of the 3.11 + 3.12 in ARCHITECTURE section 1. The Colab setup cell installs only packages that are missing and never reinstalls numpy, pandas or scipy.
 16. **No IndONIA or other market-rate data is used** in this repo, so the post-cutoff fixing convention does not apply.
